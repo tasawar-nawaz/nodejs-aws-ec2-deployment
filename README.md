@@ -1,74 +1,116 @@
+# Node.js Application Deployment on AWS EC2
 
-# Deploying a Node Js Application on AWS EC2
+## Overview
+This project demonstrates the deployment of a Node.js application on a cloud server using Amazon Web Services (AWS) EC2. It covers the complete workflow from local setup to remote server deployment using SSH.
 
-### Testing the project locally
+---
 
-1. Clone this project
+## What I Did
+- Deployed a Node.js application on an EC2 instance  
+- Configured a Linux (Ubuntu) server environment  
+- Managed environment variables using `.env`  
+- Enabled external access via EC2 security groups  
+- Connected to the server using SSH and deployed the app manually  
+
+---
+
+## Tech Stack
+- Node.js  
+- AWS EC2  
+- Linux (Ubuntu)  
+- Git & GitHub  
+
+---
+
+## Local Setup
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/tasawar-nawaz/nodejs-aws-ec2-deployment.git
 ```
-git clone https://github.com/verma-kunal/AWS-Session.git
-```
-2. Setup the following environment variables - `(.env)` file
-```
-DOMAIN= ""
+
+### 2. Create a `.env` file
+```env
+DOMAIN=""
 PORT=3000
 STATIC_DIR="./client"
 
 PUBLISHABLE_KEY=""
 SECRET_KEY=""
 ```
-3. Initialise and start the project
-```
+
+### 3. Install dependencies and run
+```bash
 npm install
 npm run start
 ```
 
-### Set up an AWS EC2 instance
+---
 
-1. Create an IAM user & login to your AWS Console
-    - Access Type - Password
-    - Permissions - Admin
-2. Create an EC2 instance
-    - Select an OS image - Ubuntu
-    - Create a new key pair & download `.pem` file
-    - Instance type - t2.micro
-3. Connecting to the instance using ssh
-```
-ssh -i instance.pem ubunutu@<IP_ADDRESS>
+## AWS EC2 Setup
+
+1. Created an EC2 instance (Ubuntu)  
+2. Generated and used `.pem` key for SSH access  
+
+### Connect to instance
+```bash
+ssh -i instance.pem ubuntu@<YOUR_EC2_PUBLIC_IP>
 ```
 
-### Configuring Ubuntu on remote VM
+---
 
-1. Updating the outdated packages and dependencies
-```
+## Server Configuration
+
+```bash
 sudo apt update
+sudo apt install git nodejs npm -y
 ```
-3. Install Git - [Guide by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-22-04) 
-4. Configure Node.js and `npm` - [Guide by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-22-04)
 
-### Deploying the project on AWS
+---
 
-1. Clone this project in the remote VM
-```
-git clone https://github.com/verma-kunal/AWS-Session.git
-```
-2. Setup the following environment variables - `(.env)` file
-```
-DOMAIN= ""
-PORT=3000
-STATIC_DIR="./client"
+## Deployment Steps
 
-PUBLISHABLE_KEY=""
-SECRET_KEY=""
+### 1. Clone project on EC2
+```bash
+git clone https://github.com/tasawar-nawaz/nodejs-aws-ec2-deployment.git
+cd nodejs-aws-ec2-deployment
 ```
-> For this project, we'll have to set up an [Elastic IP Address](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html) for our EC2 & that would be our `DOMAIN`
 
-3. Initialise and start the project
+### 2. Setup environment variables
+```bash
+nano .env
 ```
+
+### 3. Run application
+```bash
 npm install
 npm run start
 ```
 
-> NOTE - We will have to edit the **inbound rules** in the security group of our EC2, in order to allow traffic from our particular port
+---
 
-### Project is deployed on AWS 🎉
->>>>>>> ff7b2fd (Initial commit: Node.js app setup)
+## Access Application
+
+```
+http://<YOUR_EC2_PUBLIC_IP>:3000
+```
+
+---
+
+## Important Notes
+- Configured EC2 Security Group to allow inbound traffic on port 3000  
+- Used environment variables instead of hardcoding sensitive data  
+- Application runs on a remote Linux server  
+
+---
+
+## Future Improvements
+- Add CI/CD pipeline using GitHub Actions  
+- Use PM2 for process management  
+- Configure Nginx as reverse proxy  
+- Add HTTPS using a domain  
+
+---
+
+## Status
+Project successfully deployed and accessible via public IP.
